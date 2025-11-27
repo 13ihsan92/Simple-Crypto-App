@@ -1,0 +1,59 @@
+<flow> {{ Tugas3.PseudoCode}} </flow>
+==========
+A. Create directory 'type' = define interface && type alias:
+
+1. interface ObjectRawData:
+- state: ObjectState
+- symbol: string|null
+- data: CoinData
+
+2. interface CoinData:
+- rank: number
+- priceUSD: number
+
+3. interface ThisObjectData: 
+- thisRank: number|null //ObjectRawData.value.data.rank 
+- thisName: string|null //ObjectRawData.value.symbol
+- thisPrice: number|null //ObjectRawData.value.data.priceUSD
+
+4. interface ObjectState: 
+- fetchResult: success|failed|loading
+- errorMesg?: string
+
+==========
+B. Create directory 'composable' = define logic:
+
+- define const url:URL = new URL()
+- define * property as const objectRawData as null value (except ObjectRawData.value.state.fetchResult: loading) from interface ObjectRawData;
+  .then define type data as Ref<ObjectRawData>
+  .then export object
+- create async function getCoinData(url:URL)
+  .then initialize try-catch for error handling
+  .then initialize if-else for response url
+  .then if !res.ok store ObjectRawData.value.state.fetchResult: failed
+  .then if !res.ok store ObjectRawData.value.errorMesg: 'type the error mesg'
+  .then if res.ok transform data using map() with params Coins
+  .then if res.ok store ObjectRawData.value.state.fetchResult: success
+  .then if res.ok store objectRawData.value.state.errorMesg: undefined
+  .then return readonly(ObjectRawData)
+  .then catch the try error as 'Unknown Application Error'
+
+==========
+C. Create modal directory 'views/modal' = with flow:
+
+- create new 'CoinTable.vue' 'ErrorPopup' and in component/modal for 'HomePage.vue'
+- import defineAsyncComponent 
+- call 'CoinTable' and 'ErrorPopup' in 'HomePage.vue' with defineAsyncComponent
+- create vue route (optional)
+- in 'HomePage.vue' <script setup> define onMounted() arrow func -> getCoinData()
+  .then define const intervalId: NodeJS.Timeout -> setInterval() arrow func
+  .then onUnmounted() arrow func -> clearInterval(intervalId)
+- in 'HomePage.vue' <script setup> define watch() arrow func -> monitor ObjectRawData.value.state.fetchResult
+- use computed like OOP class with .this style, example: const thisObjectData = computed<ThisObjectData>
+- v-if,v-else-if,v-else for objectRawData.state.fetchResult when value as loading,success,failed
+- example template:
+  Rank: {{ thisObjectData.thisRank }}
+  Symbol: {{ thisObjectData.thisName }}
+  Price: ${{ thisObjectData.thisPrice }}
+
+//if func is not define as arrow func, it means the func use regular func for better view and hoisting the func
