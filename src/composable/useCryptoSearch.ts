@@ -10,7 +10,7 @@ export function useCryptoSearch() {
     
     const searchQuery = ref('');
     const debouncedQuery = ref('');
-    let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+    let debounceTimer: ReturnType<typeof setTimeout> | null;
 
     const updateSearchQuery = (query: string) => {
         searchQuery.value = query;

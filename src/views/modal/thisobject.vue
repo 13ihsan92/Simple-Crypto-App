@@ -9,19 +9,20 @@ const thisobject = defineProps<ThisObjectData>();
   <ion-card class="crypto-card">
     <ion-card-content class="crypto-content-layout">
         
-        <div class="symbol-col">
-            <strong class="symbol-value">{{ thisobject.thisName || 'N/A' }}</strong>
-            <span class="name-value">Crypto</span> 
-        </div>
+      <div class="symbol-col">
+        <strong class="symbol-value">{{ thisobject.thisName || 'N/A' }}</strong>
+        <span class="name-value">Crypto</span> 
+      </div>
 
-        <div class="rank-col">
-            <span class="rank-label">RANK</span>
-            <strong class="rank-value">{{ thisobject.thisRank || 'N/A' }}</strong>
-        </div>
+      <div class="rank-col">
+        <span class="rank-label">RANK</span>
+        <strong class="rank-value">{{ thisobject.thisRank || 'N/A' }}</strong>
+      </div>
 
-        <div class="price-col">
-            <strong class="price-value">{{ thisobject.thisPrice || 'N/A' }}</strong>
-        </div>
+      <div class="price-col">
+        <span class="currency-label">$ USD</span>
+        <strong class="price-value">{{ thisobject.thisPrice || 'N/A' }}</strong>
+      </div>
         
     </ion-card-content>
   </ion-card>
@@ -84,5 +85,13 @@ const thisobject = defineProps<ThisObjectData>();
     font-size: 16px;
     font-weight: 700;
     color: #12b54d
+}
+
+.currency-label {
+    font-size: 10px; /* Ukuran sangat kecil */
+    font-weight: 500;
+    margin-top: 2px; /* Sedikit jarak dari harga di atasnya */
+    color: var(--ion-color-medium-shade, #b3b3b3); /* Warna abu-abu yang lebih lembut */
+    text-transform: uppercase;
 }
 </style>
