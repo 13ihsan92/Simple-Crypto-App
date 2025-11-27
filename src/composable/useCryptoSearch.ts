@@ -34,12 +34,10 @@ export function useCryptoSearch() {
 
         return dataArray.filter((item: CoinData) => {
             const symbol = item.symbol ?? '';
-            const name = item.name ?? '';
             const rankString = item.rank ? item.rank.toString() : ''; // Rank harus number
 
             return (
                 symbol.toLowerCase().includes(query) ||
-                name.toLowerCase().includes(query) || 
                 rankString.includes(query)
             );
         });
