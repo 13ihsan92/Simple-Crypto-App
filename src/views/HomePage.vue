@@ -66,11 +66,11 @@ const {
 */ 
 
 const { 
-    searchQuery, 
-    updateSearchQuery, 
-    filteredCryptos, 
-    fetchCoinData, 
-    coinData
+  searchQuery, 
+  updateSearchQuery, 
+  filteredCryptos, 
+  fetchCoinData, 
+  coinData
 } = useCryptoSearch();
 
 onMounted(() => {
