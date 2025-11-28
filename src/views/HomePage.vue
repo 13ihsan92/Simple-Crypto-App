@@ -39,11 +39,11 @@
           :this-price="item.priceUSD"
         />
         
-        <!--  
+       
         <div v-if="filteredCryptos.length === 0 && searchQuery.length > 0">
           <p class="ion-padding">Data "{{ searchQuery }}" tidak ditemukan.</p>
         </div>
-        -->
+        
 
       </div>
 
